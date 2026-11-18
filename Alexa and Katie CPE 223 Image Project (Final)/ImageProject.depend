@@ -39,3 +39,43 @@
 	<stdio.h>
 	"image_io.h"
 
+1795032899 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\image_io.c
+	<stdio.h>
+	<string.h>
+	<ctype.h>
+	"image_io.h"
+	"stb_image.h"
+	"stb_image_write.h"
+
+1795032899 c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\image_io.h
+
+1795032900 c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\stb_image.h
+	"stb_image.h"
+	<stdio.h>
+	<stdlib.h>
+	<stdarg.h>
+	<stddef.h>
+	<stdlib.h>
+	<string.h>
+	<limits.h>
+	<math.h>
+	<stdio.h>
+	<assert.h>
+	<stdint.h>
+	<emmintrin.h>
+	<intrin.h>
+	<arm_neon.h>
+
+1795032900 c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\stb_image_write.h
+	<stdlib.h>
+	<stdio.h>
+	<stdarg.h>
+	<stdlib.h>
+	<string.h>
+	<math.h>
+	<assert.h>
+
+1795032899 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\main.c
+	<stdio.h>
+	"image_io.h"
+
