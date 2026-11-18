@@ -11,10 +11,16 @@
 #include <ctype.h>
 #include "image_io.h"
 
+#include "low_pass.h" // Our headers
+#include "high_pass.h"
+#include "histogram.h"
+#include "segmentation.h"
+
 /* static: image arrays are too large for local (stack) variables */
 static unsigned char image[MAX_HEIGHT][MAX_WIDTH];
 
 int readImageFile(char filename[], int *width, int *height) {
+
     printf("Image file (e.g. images/cat.jpg): ");
     if (scanf("%99s", filename) != 1) {
         return 0;
@@ -23,12 +29,16 @@ int readImageFile(char filename[], int *width, int *height) {
     return readImage(filename, image, width, height);
 }
 
-void sendImageToOutputFolder(char filename, int width, int height) {
+void sendImageToOutputFolder(const char *filename, int width, int height) {
+
     /* Process: the image is now a 2D array of pixels, 0 (black) to 255 (white) */
+
             printf("Loaded %s: %d x %d pixels\n", filename, width, height);
             printf("Top-left pixel:  %d\n", image[0][0]);
             printf("Center pixel:    %d\n", image[height / 2][width / 2]);
+
     /* Output: save the image (the extension picks the format) */
+
         if (!writeImage("output/result2.png", image, width, height)) {
             return;
         }
@@ -117,7 +127,7 @@ int main(void) {
                     break;
                 }
 
-                grayscaleSegmentation(image, width, height);
+                segmentation(image, width, height);
 
                 break;
 
