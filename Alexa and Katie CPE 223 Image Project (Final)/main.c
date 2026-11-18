@@ -8,6 +8,7 @@
  */
 
 #include <stdio.h>
+#include <ctype.h>
 #include "image_io.h"
 
 /* static: image arrays are too large for local (stack) variables */
@@ -52,11 +53,29 @@ int main(void) {
                "Select >> "
                );
 
-        char input;
-        scanf("%c", &input);
+        char input; // Input for menu
 
-        switch (input) {
+        if (scanf(" %c", &input) != 1) { // Gets rid of the \n
+            break;
+        }
+
+
+        int next; // Variables for extra inputs
+        int extraInput = 0;
+        while ((next = getchar()) != '\n' && next != EOF) { // Checks for extra inputs
+            if (!isspace(next)) {
+                extraInput = 1;
+            }
+        }
+
+        if (extraInput) {
+            printf("\n !!! Enter only one option at a time.\n\n");
+            continue;
+        }
+
+        switch (input) { // Switch case for menu if single input
             case '1':
+                readImageFile(filename, width, height);
                 break;
             case '2':
                 break;
@@ -71,8 +90,11 @@ int main(void) {
                 return 0;
 
             default:
+                printf("\n !!! INVALID OPTION [%c] (Enter 1-4 or E to exit)\n", input);
                 break;
         }
         printf("\n");
     }
-}
+
+    // ---------- End Menu ----------
+}\

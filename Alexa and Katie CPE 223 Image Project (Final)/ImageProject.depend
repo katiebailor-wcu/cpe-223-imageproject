@@ -75,8 +75,9 @@
 	<math.h>
 	<assert.h>
 
-1795036772 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\main.c
+1795037804 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\main.c
 	<stdio.h>
+	<ctype.h>
 	"image_io.h"
 
 1795035213 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.1 alexa - blurring.c
