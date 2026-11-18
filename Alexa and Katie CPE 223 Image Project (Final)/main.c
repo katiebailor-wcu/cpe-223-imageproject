@@ -20,7 +20,7 @@ int readImageFile(char filename[], int *width, int *height) {
         return 0;
     }
 
-    return readImage(filename, width, height);
+    return readImage(filename, image, width, height);
 }
 
 void sendImageToOutputFolder(char filename, int width, int height) {
@@ -77,14 +77,50 @@ int main(void) {
         }
 
         switch (input) { // Switch case for menu if single input
+
             case '1':
+                if (!readImageFile(filename, &width, &height)) {
+                    puts("Could not load image.");
+
+                    break;
+                }
+
+                lowPassFilter(image, width, height);
+
                 break;
+
             case '2':
+                if (!readImageFile(filename, &width, &height)) {
+                    puts("Could not load image.");
+
+                    break;
+                }
+
+                highPassFilter(image, width, height);
+
                 break;
+
             case '3':
+                if (!readImageFile(filename, &width, &height)) {
+                    puts("Could not load image.");
+
+                    break;
+                }
+
+                histogram(image, width, height);
+
                 break;
+
             case '4':
+                if (!readImageFile(filename, &width, &height)) {
+                    puts("Could not load image.");
+                    break;
+                }
+
+                grayscaleSegmentation(image, width, height);
+
                 break;
+
             case 'e':
             case 'E':
                 printf("Exiting...\n");
