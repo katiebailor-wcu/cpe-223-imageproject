@@ -95,7 +95,7 @@ int main(void) {
                     break;
                 }
 
-                lowPassFilter(image, width, height);
+                //lowPassFilter(image, width, height);
 
                 break;
 
@@ -117,7 +117,7 @@ int main(void) {
                     break;
                 }
 
-                histogram(image, width, height);
+                //histogram(image, width, height);
 
                 break;
 
@@ -127,7 +127,7 @@ int main(void) {
                     break;
                 }
 
-                segmentation(image, width, height);
+                //segmentation(image, width, height);
 
                 break;
 
