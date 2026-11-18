@@ -14,36 +14,39 @@
 /* static: image arrays are too large for local (stack) variables */
 static unsigned char image[MAX_HEIGHT][MAX_WIDTH];
 
-int readImageFile(char filename[], int width, int height) {
-        /* Input: read the image file */
+int readImageFile(char filename[], int *width, int *height) {
     printf("Image file (e.g. images/cat.jpg): ");
-    scanf("%99s", filename);
-    if (!readImage(filename, image, &width, &height)) {
-        return 1;
+    if (scanf("%99s", filename) != 1) {
+        return 0;
     }
 
-           /* Process: the image is now a 2D array of pixels, 0 (black) to 255 (white) */
+    return readImage(filename, width, height);
+}
+
+void sendImageToOutputFolder(char filename, int width, int height) {
+    /* Process: the image is now a 2D array of pixels, 0 (black) to 255 (white) */
             printf("Loaded %s: %d x %d pixels\n", filename, width, height);
             printf("Top-left pixel:  %d\n", image[0][0]);
             printf("Center pixel:    %d\n", image[height / 2][width / 2]);
+    /* Output: save the image (the extension picks the format) */
+        if (!writeImage("output/result2.png", image, width, height)) {
+            return;
+        }
+        printf("Saved output/result2.png\n");
 
-
-            /* Output: save the image (the extension picks the format) */
-            if (!writeImage("output/result2.png", image, width, height)) {
-                return 1;
-            }
-            printf("Saved output/result2.png\n");
+        return;
 }
 
 int main(void) {
     /* Declare */
     char filename[100];
-    int width, height;
+
+    int width, height, k, pixels;
 
 
-    // ---------- Menu ----------
+    /* -------------------- Menu -------------------- */
 
-    while (1) {
+    while (1) { // Menu loop
 
         printf("Menu Options - Type 'E' to exit \n\n"
                "Option [1] Blurring / Low Pass Filter: \n"
@@ -75,7 +78,6 @@ int main(void) {
 
         switch (input) { // Switch case for menu if single input
             case '1':
-                readImageFile(filename, width, height);
                 break;
             case '2':
                 break;
@@ -96,5 +98,5 @@ int main(void) {
         printf("\n");
     }
 
-    // ---------- End Menu ----------
-}\
+    /* -------------------- End Menu -------------------- */
+}
