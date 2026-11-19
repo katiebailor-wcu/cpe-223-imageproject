@@ -125,7 +125,7 @@ int main(void) {
                     break;
                 }
 
-                segmentation(image, width, height); // k is automatic!
+                //segmentation(image, width, height); // k is automatic!
                 sendImageToOutputFolder(filename, width, height);
 
                 break;

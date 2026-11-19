@@ -8,11 +8,12 @@
 #include "histogram.h"
 #include "segmentation.h"
 
-
 void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height) {
 
     // Automatic k logic:
-    
+
+    int k = (int)(width * height) / 255;
+
     int cluster[k];
 
     for (int i = 0; i < k; i++) {
@@ -61,7 +62,7 @@ void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int hei
 
     }
 
-    
+
 
     // -------------------- [END] Pixel Assignment to Nearest Centroid --------------------
 
