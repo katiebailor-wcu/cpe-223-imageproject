@@ -13,8 +13,8 @@ void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int h
 
     printf("Calculating Image Weight...\n");
 
-    for (int r = 0; r < height - 1; r++) { // =>
-        for (int c = 0; c < width - 1; c++) { // Loops for each pixel in the image
+    for (int r = 0; r < height ; r++) { // =>
+        for (int c = 0; c < width; c++) { // Loops for each pixel in the image
 
             int weight = 4 * image[r][c];
 
@@ -29,13 +29,13 @@ void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int h
                 weight = 255;
             }
 
-                for (int r = 0; r < height; r++) {
-                    for (int c = 0; c < width; c++) {
-                        image[r][c] = result[r][c];
-                    }
-                }
-
             result[r][c] = (unsigned char)weight; // cast
+        }
+    }
+
+    for (int r = 0; r < height; r++) {
+        for (int c = 0; c < width; c++) {
+            image[r][c] = result[r][c];
         }
     }
 

@@ -51,7 +51,7 @@ int main(void) {
     /* Declare */
     char filename[100];
 
-    int width, height, k, pixels;
+    int width, height;
 
 
     /* -------------------- Menu -------------------- */
@@ -91,33 +91,31 @@ int main(void) {
             case '1':
                 if (!readImageFile(filename, &width, &height)) {
                     puts("Could not load image.");
-
                     break;
                 }
 
-                //lowPassFilter(image, width, height);
+                //lowPassFilter(image, width, height); (edit this out alexa)
 
                 break;
 
             case '2':
                 if (!readImageFile(filename, &width, &height)) {
                     puts("Could not load image.");
-
                     break;
                 }
 
                 highPassFilter(image, width, height);
+                sendImageToOutputFolder(filename, width, height);
 
                 break;
 
             case '3':
                 if (!readImageFile(filename, &width, &height)) {
                     puts("Could not load image.");
-
                     break;
                 }
 
-                //histogram(image, width, height);
+                //histogram(image, width, height); (edit this out alexa)
 
                 break;
 
@@ -127,14 +125,14 @@ int main(void) {
                     break;
                 }
 
-                //segmentation(image, width, height);
+                segmentation(image, width, height); // k is automatic!
+                sendImageToOutputFolder(filename, width, height);
 
                 break;
 
             case 'e':
             case 'E':
                 printf("Exiting...\n");
-
                 return 0;
 
             default:
