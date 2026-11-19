@@ -1,35 +1,42 @@
 #include <stdio.h>
-#include <ctype.h>
 #include "image_io.h"
-
-#include "low_pass.h" // Our headers
 #include "high_pass.h"
-#include "histogram.h"
-#include "segmentation.h"
 
-void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height) {
+void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height, int kernelSize) {
 
     static unsigned char result[MAX_HEIGHT][MAX_WIDTH];
 
+    if (kernelSize < 3 || kernelSize % 2 == 0) {
+        printf("Kernel size must be odd and at least 3.\n");
+        return;
+    }
+
+    int radius = kernelSize / 2; //radius as in how much it goes up down left and right
+
     printf("Calculating Image Weight...\n");
 
-    for (int r = 0; r < height ; r++) { // =>
-        for (int c = 0; c < width; c++) { // Loops for each pixel in the image
+    for (int r = 0; r < height; r++) {
+        for (int c = 0; c < width; c++) {
 
-            int weight = 4 * image[r][c];
+            int weight = (4 * radius) * image[r][c];
 
-            /* up */    weight -= (r - 1 < 0)       ? 0 : image[r - 1][c];
-            /* down */  weight -= (r + 1 >= height) ? 0 : image[r + 1][c];
-            /* left */  weight -= (c - 1 < 0)       ? 0 : image[r][c - 1];
-            /* right */ weight -= (c + 1 >= width)  ? 0 : image[r][c + 1];
-
-            if (weight < 0) {
-                weight = 0;
-            } else if (weight > 255) {
-                weight = 255;
+            for (int d = 1; d <= radius; d++) {
+                /* up */    weight -= (r - d < 0)       ? 0 : image[r - d][c];
+                /* down */  weight -= (r + d >= height) ? 0 : image[r + d][c];
+                /* left */  weight -= (c - d < 0)       ? 0 : image[r][c - d];
+                /* right */ weight -= (c + d >= width)  ? 0 : image[r][c + d];
             }
 
-            result[r][c] = (unsigned char)weight; // cast
+            // Makes the image brighter so its easier to see (+128)
+            int displayValue = weight + 128;
+
+            if (displayValue < 0) {
+                displayValue = 0;
+            } else if (displayValue > 255) {
+                displayValue = 255;
+            }
+
+            result[r][c] = (unsigned char)displayValue;
         }
     }
 
@@ -39,8 +46,5 @@ void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int h
         }
     }
 
-    printf("Result Made, Sending");
-
-    return;
-
+    printf("Result Made, Sending\n");
 }

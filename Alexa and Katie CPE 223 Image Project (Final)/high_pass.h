@@ -3,6 +3,6 @@
 
 #include "image_io.h"  // Defines MAX_WIDTH and MAX_HEIGHT
 
-void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height);
+void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height, int kernelSize);
 
 #endif // HIGH_PASS_H_INCLUDED
