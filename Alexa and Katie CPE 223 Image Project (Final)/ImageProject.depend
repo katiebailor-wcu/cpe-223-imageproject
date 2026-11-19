@@ -84,7 +84,7 @@
 	"histogram.h"
 	"segmentation.h"
 
-1795123277 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.1 alexa - blurring.c
+1795124346 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.1 alexa - blurring.c
 	<stdio.h>
 	<ctype.h>
 	"image_io.h"
@@ -93,7 +93,7 @@
 	"histogram.h"
 	"segmentation.h"
 
-1795123597 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.2 katie - highpassfilter.c
+1795123987 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.2 katie - highpassfilter.c
 	<stdio.h>
 	"image_io.h"
 	"high_pass.h"
@@ -107,7 +107,7 @@
 	"histogram.h"
 	"segmentation.h"
 
-1795123277 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\2.1 katie - grayscalesegmentationusing1dk-means.c
+1795124346 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\2.1 katie - grayscalesegmentationusing1dk-means.c
 	<stdio.h>
 	<ctype.h>
 	<stdlib.h>

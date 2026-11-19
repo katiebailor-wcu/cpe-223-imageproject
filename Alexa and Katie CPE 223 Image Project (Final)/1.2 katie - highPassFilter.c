@@ -11,7 +11,7 @@ void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int h
         return;
     }
 
-    int radius = kernelSize / 2;
+    int radius = kernelSize / 2; //radius as in how much it goes up down left and right
 
     printf("Calculating Image Weight...\n");
 

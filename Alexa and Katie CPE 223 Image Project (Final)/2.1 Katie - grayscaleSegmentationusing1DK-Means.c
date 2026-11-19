@@ -8,6 +8,7 @@
 #include "histogram.h"
 #include "segmentation.h"
 
+/*
 
 void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height) {
 
@@ -68,3 +69,4 @@ void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int hei
     // -------------------- [END] Pixel Assignment to Nearest Centroid --------------------
 
 }
+*/
