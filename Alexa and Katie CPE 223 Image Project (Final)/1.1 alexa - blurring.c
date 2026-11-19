@@ -16,19 +16,21 @@ double kernel [3][3]={
     {1.0/9.0,1.0/9.0,1.0/9.0}
     };
 
-// Create a temp Array
+// Create a temporary array (unsigned= can not store negative numbers)
 unsigned char Temp[MAX_HEIGHT][MAX_WIDTH];
-// Set up the outer image loop
+// This goes through all the rows of the image
 for (int row= 0; row < height; ++row){
-    for (int column= 0;  column < width; ++column)
+// This goes through all the columns of the image
+    for (int column= 0;  column < width; ++column){
+        double sum=0.0;
 }
-
-
-}
-
-
-
 // Set up the inner 3x3 Kernel Loops
+for(int k_row
+}
+
+
+
+
 //handle border & multiply-Add
 //save to temp and copy back to image
 
