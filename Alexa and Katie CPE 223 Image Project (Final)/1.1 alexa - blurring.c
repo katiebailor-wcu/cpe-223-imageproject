@@ -7,7 +7,7 @@
 #include "histogram.h"
 #include "segmentation.h"
 
-
+/*
 //Make the function name
 void BlurImage(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height){
 double kernel [3][3]={
@@ -31,5 +31,7 @@ for (int row= 0; row < height; ++row){
 // Set up the inner 3x3 Kernel Loops
 //handle border & multiply-Add
 //save to temp and copy back to image
+
+*/
 
 

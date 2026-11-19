@@ -104,7 +104,12 @@ int main(void) {
                     break;
                 }
 
-                highPassFilter(image, width, height);
+                int kernelSize;
+
+                printf("Enter Kernel Size: ");
+                scanf("%d", &kernelSize);
+
+                highPassFilter(image, width, height, kernelSize);
                 sendImageToOutputFolder(filename, width, height);
 
                 break;
