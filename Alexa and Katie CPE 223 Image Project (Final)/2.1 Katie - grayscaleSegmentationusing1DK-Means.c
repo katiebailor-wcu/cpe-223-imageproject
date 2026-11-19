@@ -7,7 +7,8 @@
 #include "high_pass.h"
 #include "histogram.h"
 #include "segmentation.h"
-/*
+
+
 void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height) {
 
     // Automatic k logic:
@@ -67,4 +68,3 @@ void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int hei
     // -------------------- [END] Pixel Assignment to Nearest Centroid --------------------
 
 }
-*/
