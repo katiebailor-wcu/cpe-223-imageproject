@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <ctype.h>
 #include "image_io.h"
-
 #include "low_pass.h" // Our headers
 #include "high_pass.h"
 #include "histogram.h"
@@ -27,9 +26,6 @@ for (int row= 0; row < height; ++row){
 // Set up the inner 3x3 Kernel Loops
 for(int k_row
 }
-
-
-
 
 //handle border & multiply-Add
 //save to temp and copy back to image
