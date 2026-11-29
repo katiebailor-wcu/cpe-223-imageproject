@@ -8,7 +8,7 @@
 #include "segmentation.h"
 
 // Count total number of pixel associated with each pixel intensity
-void histogramEqualization(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height)
+void histogramEqualization(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height) {}
 // calculate the probability of each pixel intensity in the image matrix
 
 // calculate cumulative probability

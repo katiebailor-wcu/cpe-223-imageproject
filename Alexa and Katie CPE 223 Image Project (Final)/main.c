@@ -48,9 +48,8 @@ void sendImageToOutputFolder(const char *filename, int width, int height) {
 }
 
 int main(void) {
-    /* Declare */
+    // Variables for image
     char filename[100];
-
     int width, height;
 
 
@@ -82,7 +81,7 @@ int main(void) {
         }
 
         if (extraInput) {
-            printf("\n !!! Enter only one option at a time.\n\n");
+            printf("\n>>>>>>> Enter only one option at a time <<<<<<<\n\n");
             continue;
         }
 
@@ -90,7 +89,7 @@ int main(void) {
 
             case '1':
                 if (!readImageFile(filename, &width, &height)) {
-                    puts("Could not load image.");
+                    puts("\n\n>>>>>>> Could not load image <<<<<<<\n\n");
                     break;
                 }
 
@@ -100,7 +99,7 @@ int main(void) {
 
             case '2':
                 if (!readImageFile(filename, &width, &height)) {
-                    puts("Could not load image.");
+                    puts("\n\n>>>>>>> Could not load image <<<<<<<\n\n");
                     break;
                 }
 
@@ -109,14 +108,14 @@ int main(void) {
                 printf("Enter Kernel Size: ");
                 scanf("%d", &kernelSize);
 
-                highPassFilter(image, width, height, kernelSize);
+                if ( highPassFilter(image, width, height, kernelSize) == 1) { break;}
                 sendImageToOutputFolder(filename, width, height);
 
                 break;
 
             case '3':
                 if (!readImageFile(filename, &width, &height)) {
-                    puts("Could not load image.");
+                    puts("\n\n>>>>>>> Could not load image <<<<<<<\n\n");
                     break;
                 }
 
@@ -126,11 +125,11 @@ int main(void) {
 
             case '4':
                 if (!readImageFile(filename, &width, &height)) {
-                    puts("Could not load image.");
+                    puts("\n\n>>>>>>> Could not load image <<<<<<<\n\n");
                     break;
                 }
 
-                //segmentation(image, width, height); // k is automatic!
+                segmentation(image, width, height); // k is automatic!
                 sendImageToOutputFolder(filename, width, height);
 
                 break;
@@ -141,7 +140,7 @@ int main(void) {
                 return 0;
 
             default:
-                printf("\n !!! INVALID OPTION [%c] (Enter 1-4 or E to exit)\n", input);
+                printf("\n\n>>>>>>> INVALID OPTION [%c] (Enter 1-4 or E to exit) <<<<<<<\n\n\n", input);
                 break;
         }
         printf("\n");

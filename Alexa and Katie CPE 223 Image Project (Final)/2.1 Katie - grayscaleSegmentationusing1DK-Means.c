@@ -8,65 +8,99 @@
 #include "histogram.h"
 #include "segmentation.h"
 
-/*
+
 
 void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height) {
 
     // Automatic k logic:
+    int k = 3; // TEMP manual
 
-    int k = (int)(width * height) / 255;
+    int centroid[k];
 
-    int cluster[k];
-
-    for (int i = 0; i < k; i++) {
-
-        cluster[i] = rand() % 256;
-
+    for (int i = 0; i < k; i++) { // Assigned
+        centroid[i] = rand() % 256;
     }
 
-    // -------------------- Pixel Assignment to Nearest Centroid --------------------
+    // ----------- Setting all pixels to -1 (the default value in this loop) -----------
 
-    int colorSegment[256]; // Array that holds all brightness values ( -1 = unassigned)
+    int pixelAssignment[height][width][2]; // Array for pixel for centroids
 
-    for (int i = 0; i < 256; i++) { // Makes all segments -1
-        colorSegment[i] = -1;
+    for (int r = 0; r < height; r++) { // Loop to go through every pixel
+        for(int c = 0; c < width; c++) { // to assign it to -1
+            pixelAssignment[r][c][0] = image[r][c];
+            pixelAssignment[r][c][1] = -1;
+        }
     }
 
-    for (int r = 0; r < height; r++) { // Centroid Logic
+    printf("Initializing Pixel Assignment\n");
 
-        for (int c = 0; c < width; c++) {
+    int iterations = 0;
+    while(iterations < 100 /* Max Iterations */) {
+        int exit = 0; // Exit variable if centroids stop changing
 
-            int pixelValue = image[r][c];
 
-            if (colorSegment[pixelValue] == -1) {
 
-                int nearestCluster = 0;
-                int minDistance = abs(pixelValue - cluster[0]);
+        // ---------- Assigning each pixel to the nearest centroid -----------
 
-                for (int i = 1; i < k; i++) {
+        for (int r = 0; r < height; r++) { // Loop to go through every pixel
+            for (int c = 0; c < width; c++) { // to assign it to the nearest centroid
 
-                    int distance = abs(pixelValue - cluster[i]);
-
-                    if (distance < minDistance) {
-
-                        minDistance = distance;
-                        nearestCluster = i;
-
-                    }
-
+                int centroidDistance = 256;
+                int currentAssignment = -1;
+                for (int i = 0; i < k; i++) { // Assigned pixel to nearest centroid
+                    int distance = abs(pixelAssignment[r][c][0] - centroid[i]);
+                    pixelAssignment[r][c][1] = centroidDistance > distance ? i : currentAssignment;
+                    currentAssignment = pixelAssignment[r][c][1];
+                    centroidDistance = centroidDistance > distance ? distance : centroidDistance;
                 }
-
-                colorSegment[pixelValue] = nearestCluster;
-
             }
+        }
+
+        // ---------- Recomputing each centroid as the means of all pixels assigned to it -----------
+
+        for (int i = 0; i < k; i++) {
+
+        int totalPixels = 0;
+        int kSum = 0;
+
+            for (int r = 0; r < height; r++) {
+                for (int c = 0; c < width; c++) {
+                    if (pixelAssignment[r][c][1] == i) {
+                        kSum += pixelAssignment[r][c][0];
+                        totalPixels++;
+                    }
+                }
+            }
+
+            int newCentroid = totalPixels > 0 ? ( kSum / totalPixels ) : centroid[i];
+            exit = centroid[i] == newCentroid ? exit + 1 : exit; // Edits 'exit' variable to leave loop if all centroids stop changing
+            centroid[i] = newCentroid;
 
         }
 
+        // Loop break checks:
+        if (exit == k) {
+            printf("Ending on [%d] iterations\n", iterations);
+            break;
+        }
+        iterations++;
+
+        if (iterations % 10 == 0) printf("On iteration %d/100", iterations + 1);
+
     }
 
+    // ---------- Modifying each pixel to original image -----------
+
+    printf("Modifying original image... \n");
+
+    for (int r = 0; r < height; r++) {
+        for (int c = 0; c < width; c++) {
+            image[r][c] = centroid[pixelAssignment[r][c][1]];
+        }
+    }
+
+    printf("Result Made, Sending\n");
 
 
-    // -------------------- [END] Pixel Assignment to Nearest Centroid --------------------
 
 }
-*/
