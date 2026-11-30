@@ -10,6 +10,8 @@
 #include <stdio.h>
 #include <ctype.h>
 #include "image_io.h"
+#include <string.h>
+#include <stdlib.h>
 
 #include "low_pass.h" // Our headers
 #include "high_pass.h"
@@ -29,7 +31,7 @@ int readImageFile(char filename[], int *width, int *height) {
     return readImage(filename, image, width, height);
 }
 
-void sendImageToOutputFolder(const char *filename, int width, int height) {
+void sendImageToOutputFolder(const char *filename, int width, int height, const char *operation) {
 
     /* Process: the image is now a 2D array of pixels, 0 (black) to 255 (white) */
 
@@ -40,6 +42,7 @@ void sendImageToOutputFolder(const char *filename, int width, int height) {
     /* Output: save the image (the extension picks the format) */
 
         if (!writeImage("output/result2.png", image, width, height)) {
+            printf(" >>>>>>> COULD NOT SAVE IMAGE (wrong file name?) <<<<<<<");
             return;
         }
         printf("Saved output/result2.png\n");
@@ -94,7 +97,7 @@ int main(void) {
                 }
 
                 lowPassFilter(image, width, height);
-                sendImageToOutputFolder(filename, width, height);
+                sendImageToOutputFolder(filename, width, height, "blur");
 
                 break;
 
@@ -116,7 +119,7 @@ int main(void) {
                 }
 
                 highPassFilter(image, width, height, kernelSize);
-                sendImageToOutputFolder(filename, width, height);
+                sendImageToOutputFolder(filename, width, height, "highpass");
                 break;
 
             case '3':
@@ -126,7 +129,7 @@ int main(void) {
                 }
 
                 histogram(image, width, height);
-                sendImageToOutputFolder(filename, width, height);
+                sendImageToOutputFolder(filename, width, height, "histogram");
 
                 break;
 
@@ -137,7 +140,7 @@ int main(void) {
                 }
 
                 segmentation(image, width, height); // k is automatic!
-                sendImageToOutputFolder(filename, width, height);
+                sendImageToOutputFolder(filename, width, height, "segmentation");
 
                 break;
 
