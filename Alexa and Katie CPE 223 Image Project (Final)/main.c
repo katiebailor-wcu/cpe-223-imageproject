@@ -93,7 +93,8 @@ int main(void) {
                     break;
                 }
 
-                //lowPassFilter(image, width, height); (edit this out alexa)
+                lowPassFilter(image, width, height);
+                sendImageToOutputFolder(filename, width, height);
 
                 break;
 
@@ -124,7 +125,8 @@ int main(void) {
                     break;
                 }
 
-                //histogram(image, width, height); (edit this out alexa)
+                histogram(image, width, height);
+                sendImageToOutputFolder(filename, width, height);
 
                 break;
 
