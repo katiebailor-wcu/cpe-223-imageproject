@@ -2,32 +2,36 @@
 #include "image_io.h"
 #include "high_pass.h"
 
-int highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height, int kernelSize) {
+void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height, int kernelSize) {
 
     static unsigned char result[MAX_HEIGHT][MAX_WIDTH];
-
-    if (kernelSize < 3 || kernelSize % 2 == 0) {
-        printf("\n\n[ERROR] >>>>>>> The kernel size [%d] must be odd and at least 3 <<<<<<<\n\n", kernelSize);
-        return 1;
-    }
-
-    int radius = kernelSize / 2; // Radius as in how much it goes up down left and right
-
-    printf("Calculating Image Weight...\n");
 
     for (int r = 0; r < height; r++) {
         for (int c = 0; c < width; c++) {
 
-            int weight = (4 * radius) * image[r][c];
+            int weight = 2 * (kernelSize - 1) * image[r][c];        // Weight of the middle pixel like 'M' in:
+            // Generalized formula for kernel sizes                 //      [ 0 ][-1 ][ 0 ]
+            // M = 2(k - 1)                                         //      [-1 ][ M ][-1 ]
+                                                                    //      [ 0 ][-1 ][ 0 ]
 
-            for (int d = 1; d <= radius; d++) { // Logic to calculate each pixel for the filter
-                /* up */    weight -= (r - d < 0)       ? 0 : image[r - d][c];
-                /* down */  weight -= (r + d >= height) ? 0 : image[r + d][c];
-                /* left */  weight -= (c - d < 0)       ? 0 : image[r][c - d];
-                /* right */ weight -= (c + d >= width)  ? 0 : image[r][c + d];
-            }
+                                                                    // The (/2) exists because for a kernel of size 3 (or kernel size 3*3) it goes up 1 in each direction
+                                                                    // or for 5 (5*5) it goes 2 in each direction
 
-            // Makes the image brighter so its easier to see (+128)
+
+
+            for (int i = 1; i <= (kernelSize - 1) / 2; i++) // Each for loop goes in its direction for the size of the kernel
+            /* up */ weight -= (r - i < 0) ? 0 : image[r - i][c];
+
+            for (int i = 1; i <= kernelSize / 2; i++)
+            /* down */ weight -= (r + i >= height) ? 0 : image[r + i][c];
+
+            for (int i = 1; i <= (kernelSize - 1) / 2; i++)
+            /* left */ weight -= (c - i < 0) ? 0 : image[r][c - i];
+
+            for (int i = 1; i <= kernelSize / 2; i++)
+            /* right */ weight -= (c + i >= width) ? 0 : image[r][c + i];
+
+            // Makes the image brighter so its easier to see (+128) [This is to match the prompt image Professor gave us]
             int displayValue = weight + 128;
 
             if (displayValue < 0) {
@@ -48,5 +52,5 @@ int highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int he
 
     printf("Result Made, Sending\n");
 
-    return 0;
+    return;
 }

@@ -2,6 +2,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include "image_io.h"
+#include <math.h>
 
 #include "low_pass.h" // Our headers
 #include "high_pass.h"
@@ -9,14 +10,37 @@
 #include "segmentation.h"
 
 
+long long kMeansLogic(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height, int k, int modifyImage);
+void elbowMethod(long long wCSSResults[], int *kFound);
 
 void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height) {
 
-    // Automatic k logic:
-    int k = 3; // TEMP manual
+    // ----------- Automatic K logic -----------
+
+    int k;
+    int kFound = 1;
+
+    // This automatic K logic uses the WCSS formula to get a WCSS value for each K between 1-12
+    // Then it uses y = mx + b to find the slope
+    // Then uses the vertical distance formula d = |y - y_1|
+    // Then uses elbowMethod() to find K_i with the farthest distance from the slope
+
+    long long wCSSResults[12];
+    for(k = 1; k <= 12; k++) {
+        wCSSResults[k - 1] = kMeansLogic(image, width, height, k, 0);
+        printf("K = %d and WCSS = %lld\n", k, wCSSResults[k - 1]);
+    }
+
+    elbowMethod(wCSSResults, &kFound);
+    printf("K found: %d\n", kFound);
+
+    kMeansLogic(image, width, height, kFound, 1); // Runs the k value found by the elbow method (WCSS)
+}
+
+long long kMeansLogic(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height, int k, int modifyImage) {
 
     int centroid[k];
-
+    // Randomize centroids
     for (int i = 0; i < k; i++) { // Assigned
         centroid[i] = rand() % 256;
     }
@@ -85,22 +109,54 @@ void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int hei
         }
         iterations++;
 
-        if (iterations % 10 == 0) printf("On iteration %d/100", iterations + 1);
+        if (iterations % 10 == 0)
+            printf("On iteration %d/100\n", iterations + 1);
 
     }
 
-    // ---------- Modifying each pixel to original image -----------
+    // ---------- WCSS (to find Elbow Method) Logic -----------
 
-    printf("Modifying original image... \n");
-
-    for (int r = 0; r < height; r++) {
-        for (int c = 0; c < width; c++) {
-            image[r][c] = centroid[pixelAssignment[r][c][1]];
+    long long wCSS = 0;
+    for(int r = 0; r < height; r++) {
+        for(int c = 0; c < width; c++) {
+            // Formula WCSS = \sum{N}{p = 1}(P - C)^2
+            wCSS += ( (pixelAssignment[r][c][0] - centroid[pixelAssignment[r][c][1]]) * (pixelAssignment[r][c][0] - centroid[pixelAssignment[r][c][1]]) );
         }
     }
 
-    printf("Result Made, Sending\n");
+    if (modifyImage) {
 
+        // ---------- Modifying each pixel to original image -----------
 
+        printf("Modifying original image... \n");
 
+        for (int r = 0; r < height; r++) {
+            for (int c = 0; c < width; c++) {
+                image[r][c] = centroid[pixelAssignment[r][c][1]];
+            }
+        }
+
+        printf("Result Made, Sending\n");
+
+    }
+
+    return wCSS;
 }
+
+void elbowMethod(long long wCSSResults[], int *kFound) {
+
+    double maxDistance = 0;
+
+    // Finding y = m*x + b
+
+    for(int k = 2; k < 12; k++) {
+
+        double m = (wCSSResults[11] - wCSSResults[0]) / (12.0 - 1.0);
+        double y = wCSSResults[0] + ( m * (k - 1));
+        double d = fabs(y - wCSSResults[k - 1]);
+
+        *kFound = d > maxDistance ? k : *kFound;
+        maxDistance = d > maxDistance ? d : maxDistance;
+    }
+}
+

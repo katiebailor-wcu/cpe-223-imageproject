@@ -89,7 +89,7 @@ int main(void) {
 
             case '1':
                 if (!readImageFile(filename, &width, &height)) {
-                    puts("\n\n>>>>>>> Could not load image <<<<<<<\n\n");
+                    printf("\n\n>>>>>>> Could not load image <<<<<<<\n\n\n");
                     break;
                 }
 
@@ -99,23 +99,28 @@ int main(void) {
 
             case '2':
                 if (!readImageFile(filename, &width, &height)) {
-                    puts("\n\n>>>>>>> Could not load image <<<<<<<\n\n");
+                    printf("\n\n>>>>>>> Could not load image <<<<<<<\n\n\n");
                     break;
                 }
 
                 int kernelSize;
 
-                printf("Enter Kernel Size: ");
-                scanf("%d", &kernelSize);
+                while(1) {
+                    printf("Enter Kernel Size: ");
+                    scanf("%d", &kernelSize);
 
-                if ( highPassFilter(image, width, height, kernelSize) == 1) { break;}
+                    if (kernelSize < 2) {
+                        printf("\n\n[ERROR] >>>>>>> The kernel size [%d] must be at least 2 <<<<<<<\n\n", kernelSize);
+                    } else break;
+                }
+
+                highPassFilter(image, width, height, kernelSize);
                 sendImageToOutputFolder(filename, width, height);
-
                 break;
 
             case '3':
                 if (!readImageFile(filename, &width, &height)) {
-                    puts("\n\n>>>>>>> Could not load image <<<<<<<\n\n");
+                    printf("\n\n>>>>>>> Could not load image <<<<<<<\n\n\n");
                     break;
                 }
 
@@ -125,7 +130,7 @@ int main(void) {
 
             case '4':
                 if (!readImageFile(filename, &width, &height)) {
-                    puts("\n\n>>>>>>> Could not load image <<<<<<<\n\n");
+                    printf("\n\n>>>>>>> Could not load image <<<<<<<\n\n\n");
                     break;
                 }
 

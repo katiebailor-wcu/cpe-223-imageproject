@@ -129,14 +129,14 @@
 1795120249 c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\segmentation.h
 	"image_io.h"
 
-1795936400 source:c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.2 katie - highpassfilter.c
+1795987915 source:c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.2 katie - highpassfilter.c
 	<stdio.h>
 	"image_io.h"
 	"high_pass.h"
 
 1795031312 c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\image_io.h
 
-1795924959 c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\high_pass.h
+1795986848 c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\high_pass.h
 	"image_io.h"
 
 1795940315 source:c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\2.1 katie - grayscalesegmentationusing1dk-means.c
@@ -192,7 +192,7 @@
 	<math.h>
 	<assert.h>
 
-1795940383 source:c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\main.c
+1795988016 source:c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\main.c
 	<stdio.h>
 	<ctype.h>
 	"image_io.h"
