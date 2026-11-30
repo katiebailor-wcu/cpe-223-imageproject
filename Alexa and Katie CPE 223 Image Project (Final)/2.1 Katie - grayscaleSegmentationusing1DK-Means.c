@@ -37,6 +37,8 @@ void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int hei
     kMeansLogic(image, width, height, kFound, 1); // Runs the k value found by the elbow method (WCSS)
 }
 
+// Finished Revision
+
 long long kMeansLogic(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height, int k, int modifyImage) {
 
     int centroid[k];
