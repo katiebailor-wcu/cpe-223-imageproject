@@ -14,9 +14,6 @@ void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int h
             // M = 2(k - 1)                                         //      [-1 ][ M ][-1 ]
                                                                     //      [ 0 ][-1 ][ 0 ]
 
-                                                                    // The (/2) exists because for a kernel of size 3 (or kernel size 3*3) it goes up 1 in each direction
-                                                                    // or for 5 (5*5) it goes 2 in each direction
-
 
 
             for (int i = 1; i <= (kernelSize - 1) / 2; i++) // Each for loop goes in its direction for the size of the kernel
