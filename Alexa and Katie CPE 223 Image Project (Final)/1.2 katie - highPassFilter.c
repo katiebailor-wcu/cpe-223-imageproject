@@ -51,3 +51,4 @@ void highPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int h
 
     return;
 }
+// Finished Revision
