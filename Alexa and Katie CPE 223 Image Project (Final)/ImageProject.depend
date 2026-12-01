@@ -142,7 +142,7 @@
 1795986848 c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\high_pass.h
 	"image_io.h"
 
-1796016178 source:c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\2.1 katie - grayscalesegmentationusing1dk-means.c
+1796166457 source:c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\2.1 katie - grayscalesegmentationusing1dk-means.c
 	<stdio.h>
 	<ctype.h>
 	<stdlib.h>
@@ -153,13 +153,13 @@
 	"histogram.h"
 	"segmentation.h"
 
-1795924980 c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\low_pass.h
+1796163362 c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\low_pass.h
 	"image_io.h"
 
 1795924966 c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\histogram.h
 	"image_io.h"
 
-1795925002 c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\segmentation.h
+1796166465 c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\segmentation.h
 	"image_io.h"
 
 1795031312 source:c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\image_io.c
@@ -205,7 +205,7 @@
 	"histogram.h"
 	"segmentation.h"
 
-1796047702 source:c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.1 alexa - blurring.c
+1796163362 source:c:\c; projects\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.1 alexa - blurring.c
 	<stdio.h>
 	<ctype.h>
 	"image_io.h"

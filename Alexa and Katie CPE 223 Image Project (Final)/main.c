@@ -31,7 +31,7 @@ int readImageFile(char filename[], int *width, int *height) {
     return readImage(filename, image, width, height);
 }
 
-void sendImageToOutputFolder(const char *filename, int width, int height, const char *operation) {
+void sendImageToOutputFolder(const char *filename, int width, int height) {
 
     /* Process: the image is now a 2D array of pixels, 0 (black) to 255 (white) */
 
@@ -100,15 +100,22 @@ int main(void) {
 
                 while(1) {
                     printf("Enter Kernel Size: ");
-                    scanf("%d", &KERNEL_size);
+                    int result = scanf("%d", &KERNEL_size);
+                    if (result == EOF) return 0; // Exit if a valid number is inputted
+
+                    if (result == 0) {
+                        scanf("%*s"); // If the input is not a number it will discard it >
+                        printf("\n\n[ERROR] >>>>>>> Input a number <<<<<<<\n\n");
+                        continue;
+                    }
 
                     if (KERNEL_size < 3 || KERNEL_size % 2 == 0) {
-                        printf("\n\n[ERROR] >>>>>>> The kernel size [%d] must be at least 3 and odd <<<<<<<\n\n", KERNEL_size);
+                        printf("\n\n[ERROR] >>>>>>> The kernel size [%d] must be at least 3 and odd <<<<<<<\n\n", KERNEL_size); // Checks for correct number and if its odd
                     } else break;
                 }
 
                 lowPassFilter(image, width, height, KERNEL_size);
-                sendImageToOutputFolder(filename, width, height, "blur");
+                sendImageToOutputFolder(filename, width, height);
 
                 break;
 
@@ -122,15 +129,22 @@ int main(void) {
 
                 while(1) {
                     printf("Enter Kernel Size: ");
-                    scanf("%d", &kernelSize);
+                    int result = scanf("%d", &kernelSize);
+                    if (result == EOF) return 0; // Exit if a valid number is inputted
+
+                    if (result == 0) {
+                        scanf("%*s"); // If the input is not a number it will discard it >
+                        printf("\n\n[ERROR] >>>>>>> Input a number <<<<<<<\n\n");
+                        continue;
+                    }
 
                     if (kernelSize < 2) {
-                        printf("\n\n[ERROR] >>>>>>> The kernel size [%d] must be at least 2 <<<<<<<\n\n", kernelSize);
+                        printf("\n\n[ERROR] >>>>>>> The kernel size [%d] must be at least 2 <<<<<<<\n\n", kernelSize); // Checks for correct number
                     } else break;
                 }
 
                 highPassFilter(image, width, height, kernelSize);
-                sendImageToOutputFolder(filename, width, height, "highpass");
+                sendImageToOutputFolder(filename, width, height);
                 break;
 
             case '3':
@@ -140,7 +154,7 @@ int main(void) {
                 }
 
                 histogram(image, width, height);
-                sendImageToOutputFolder(filename, width, height, "histogram");
+                sendImageToOutputFolder(filename, width, height);
 
                 break;
 
@@ -151,7 +165,7 @@ int main(void) {
                 }
 
                 segmentation(image, width, height); // k is automatic!
-                sendImageToOutputFolder(filename, width, height, "segmentation");
+                sendImageToOutputFolder(filename, width, height);
 
                 break;
 

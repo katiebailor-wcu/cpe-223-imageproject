@@ -9,10 +9,6 @@
 #include "histogram.h"
 #include "segmentation.h"
 
-
-long long kMeansLogic(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height, int k, int modifyImage);
-void elbowMethod(long long wCSSResults[], int *kFound);
-
 void segmentation(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height) {
 
     // ----------- Automatic K logic -----------
@@ -49,7 +45,7 @@ long long kMeansLogic(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int
 
     // ----------- Setting all pixels to -1 (the default value in this loop) -----------
 
-    int pixelAssignment[height][width][2]; // Array for pixel for centroids
+    static int pixelAssignment[MAX_HEIGHT][MAX_WIDTH][2]; // Array for pixel for centroids (the second layer holds that pixel's centroid assignment)
 
     for (int r = 0; r < height; r++) { // Loop to go through every pixel
         for(int c = 0; c < width; c++) { // to assign it to -1
