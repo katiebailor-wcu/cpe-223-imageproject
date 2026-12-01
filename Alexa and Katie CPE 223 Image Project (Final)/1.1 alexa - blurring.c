@@ -6,8 +6,10 @@
 #include "histogram.h"
 #include "segmentation.h"
 
-#define KERNEL_size 3 // 3x3 kernel just like the example
-void lowPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height){
+
+// #define KERNEL_size 3 // 3x3 kernel just like the example (TEST FOR 3x3)
+
+void lowPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int height, int KERNEL_size){
     static unsigned char result[MAX_HEIGHT][MAX_WIDTH];
 
     int radius = KERNEL_size /2;   //how far the kernel reaches from the center pixel

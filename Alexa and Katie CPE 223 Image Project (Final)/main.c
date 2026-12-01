@@ -96,7 +96,18 @@ int main(void) {
                     break;
                 }
 
-                lowPassFilter(image, width, height);
+                int KERNEL_size;
+
+                while(1) {
+                    printf("Enter Kernel Size: ");
+                    scanf("%d", &KERNEL_size);
+
+                    if (KERNEL_size < 3 || KERNEL_size % 2 == 0) {
+                        printf("\n\n[ERROR] >>>>>>> The kernel size [%d] must be at least 3 and odd <<<<<<<\n\n", KERNEL_size);
+                    } else break;
+                }
+
+                lowPassFilter(image, width, height, KERNEL_size);
                 sendImageToOutputFolder(filename, width, height, "blur");
 
                 break;

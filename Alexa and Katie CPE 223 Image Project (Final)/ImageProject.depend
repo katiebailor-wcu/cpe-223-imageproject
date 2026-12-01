@@ -75,7 +75,7 @@
 	<math.h>
 	<assert.h>
 
-1796156441 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\main.c
+1796157406 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\main.c
 	<stdio.h>
 	<ctype.h>
 	"image_io.h"
@@ -86,7 +86,7 @@
 	"histogram.h"
 	"segmentation.h"
 
-1796156441 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.1 alexa - blurring.c
+1796157236 source:c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\1.1 alexa - blurring.c
 	<stdio.h>
 	<ctype.h>
 	"image_io.h"
@@ -120,7 +120,7 @@
 	"histogram.h"
 	"segmentation.h"
 
-1795039646 c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\low_pass.h
+1796157244 c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\low_pass.h
 	"image_io.h"
 
 1795123623 c:\local documents\cpe 223 image project (final)\cpe-223-imageproject\alexa and katie cpe 223 image project (final)\high_pass.h
