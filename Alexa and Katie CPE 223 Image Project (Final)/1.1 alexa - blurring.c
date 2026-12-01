@@ -13,7 +13,7 @@ void lowPassFilter(unsigned char image[MAX_HEIGHT][MAX_WIDTH], int width, int he
     static unsigned char result[MAX_HEIGHT][MAX_WIDTH];
 
     int radius = KERNEL_size /2;   //how far the kernel reaches from the center pixel
-    int cellCount= KERNEL_size * KERNEL_size; // 9 for a 3x3 kernel
+    int cellCount= KERNEL_size * KERNEL_size;
     // going through all the rows and columns
     for (int row = 0; row < height; row++){
         for (int column = 0; column < width; column++){
